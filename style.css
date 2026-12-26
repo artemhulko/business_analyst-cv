@@ -1,0 +1,160 @@
+:root{
+  --sky:#70899e;
+  --navy:#26384a;
+  --paper:#f6ebdd;
+  --gold:#f7b021;
+  --ease:cubic-bezier(.22,.8,.3,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--sky)}
+body{margin:0;background:var(--sky);color:var(--navy);
+  font-family:ui-rounded,"SF Pro Rounded","Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+img{display:block;user-select:none;-webkit-user-drag:none}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Довжина подорожі: більше vh = повільніший політ */
+.journey{position:relative;display:flow-root;height:calc(var(--h,100vh)*10.6)}
+/* --bleed: запас сцени над екраном, щоб під адресним рядком телефона теж була картинка */
+.stage{position:sticky;top:calc(-1*var(--bleed,0px));margin-top:calc(-1*var(--bleed,0px));
+  height:calc(var(--h,100vh) + var(--bleed,0px));overflow:hidden;background:var(--sky)}
+.view{position:absolute;left:0;right:0;bottom:0;top:var(--bleed,0px)}
+
+.layer{position:absolute;left:0;top:0;will-change:transform;transform-origin:50% 50%}
+.plate{position:absolute;inset:0;width:100%;height:100%}
+.soft{opacity:0;will-change:opacity}
+/* Вертикальні версії: вирізана частина сцени + небо, продовжене вгору */
+@media (max-aspect-ratio:1/1){
+  #ground .plate{left:6%;width:60%;top:-90%;height:190%}
+  .sky .plate{left:12%;width:56%;top:-110%;height:210%}
+}
+
+/* Полотно з вітром замінює нерухомі картинки, коли доступний WebGL */
+#scene{position:absolute;left:0;top:calc(-1*var(--bleed,0px));width:100%;height:calc(100% + var(--bleed,0px));display:none}
+.gl #scene{display:block}
+.gl .plate{display:none}
+.gl .girl{visibility:hidden}
+.bird{position:absolute;will-change:transform}
+.bird img{position:absolute;inset:0;width:100%;height:100%}
+.bird .sh{filter:brightness(0) blur(3px);opacity:.3;transform:translate(9%,20%)}
+.bird .wl{clip-path:polygon(0 0,52% 0,52% 52%,40% 56%,0 40%);transform-origin:47% 50%}
+.bird .wr{clip-path:polygon(50% 25%,100% 25%,100% 62%,56% 62%,50% 54%);transform-origin:52% 50%}
+.bird .bd{clip-path:polygon(0 44%,38% 44%,42% 42%,56% 42%,60% 52%,60% 100%,0 100%)}
+
+/* Паперове небо між землею і хмарами */
+.air{position:absolute;left:0;right:0;top:-760px;bottom:-10px;background:url(assets/air.webp) 50% 0/950px 750px;will-change:transform}
+/* Хмари підйому */
+#around,#bank,#top{overflow:visible}
+.high{position:absolute;left:0;top:0;width:100%;height:150%;transform:translateY(-200%);will-change:transform}
+.puff{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+
+#ground::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:180px;background:#374c54}
+
+.girl{position:absolute}
+.girl img{position:absolute;inset:0;width:100%;height:100%}
+#girlRelease{opacity:0}
+.girl-shadow{position:absolute;left:38%;top:93%;width:62%;height:7%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(20,34,46,.6),rgba(20,34,46,0))}
+.grass{position:absolute;overflow:visible}
+
+.drift{position:absolute;left:0;top:0;will-change:transform;opacity:.96}
+.overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#stringLayer{will-change:transform;overflow:visible}
+#confetti{top:calc(-1*var(--bleed,0px));height:calc(100% + var(--bleed,0px))}
+#string{stroke:#fbf1e2;stroke-linecap:round}
+#stringShade{stroke:rgba(25,40,54,.28);stroke-linecap:round}
+
+.balloon{position:absolute;left:0;top:0;will-change:transform;transform-origin:0 0}
+.balloon img{position:absolute;inset:0;width:100%;height:100%}
+.balloon-shadow{position:absolute;left:20%;top:14%;width:82%;height:82%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(24,40,55,.5) 55%,rgba(24,40,55,0))}
+
+/* Дирижабль із банером */
+.flight{position:absolute;left:0;top:0;transform:translateX(-400vw);will-change:transform;pointer-events:none}
+.flight canvas{position:absolute;left:0;top:0}
+.airship{position:absolute;left:0;top:0;will-change:transform;transform-origin:50% 40%}
+.airship img{position:absolute;inset:0;width:100%;height:100%}
+.prop{position:absolute;left:28.3%;top:73.4%;width:1.7%;height:26%;border-radius:50%;
+  background:linear-gradient(90deg,#fff3df,#e6d2b6 55%,#b99f80);box-shadow:1px 2px 3px rgba(20,34,46,.35)}
+
+/* Повітряні кулі з написами */
+.hot{padding:0;border:0;background:none;color:var(--navy);pointer-events:none;transform-origin:48.4% 45%;transition:filter .3s var(--ease)}
+.hot img,.hot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hot text{font:700 62px Georgia,"Noto Serif","Times New Roman",serif;fill:var(--navy)}
+.hot .hit{position:absolute;left:5%;top:3%;width:87%;height:91%;pointer-events:auto;cursor:pointer;
+  clip-path:polygon(50% 0,72% 4%,90% 15%,100% 30%,100% 44%,86% 56%,62% 76%,60% 100%,40% 100%,38% 76%,14% 56%,0 44%,0 30%,10% 15%,28% 4%)}
+.hot:focus{outline:none}
+.hot:focus-visible svg{filter:drop-shadow(0 0 0 var(--gold)) drop-shadow(0 0 5px var(--gold))}
+#top.open .hot:not(.on){filter:blur(7px)}
+#top.open .hot.on{z-index:3}
+.veil{position:absolute;inset:-130px 0 0;z-index:2;background:rgba(30,46,64,.34);opacity:0;transition:opacity .3s var(--ease)}
+#top.open .veil{opacity:1}
+
+/* Картка: жовтий підклад і кремовий аркуш, як на банері */
+.card{position:absolute;z-index:4;left:0;top:0;width:min(400px,calc(100% - 32px));padding:7px;background:var(--tone,var(--gold));border-radius:10px;
+  box-shadow:0 2px 0 rgba(20,34,46,.25),0 22px 44px rgba(14,24,36,.42);visibility:hidden;opacity:0;transform:translateY(12px) scale(.98);
+  transition:opacity .18s,transform .18s,visibility 0s .18s}
+.card.show{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility 0s}
+.card-in{position:relative;padding:26px 26px 24px;border-radius:5px;background:#f8eedf}
+.card-in::before{content:"";position:absolute;inset:8px;border:1px solid rgba(61,86,107,.38);border-radius:2px;pointer-events:none}
+.card h2{margin:0 0 10px;padding-right:30px;font:700 25px/1.2 Georgia,"Noto Serif","Times New Roman",serif;color:var(--navy);text-wrap:balance}
+.card p{margin:0 0 14px;font-size:16.5px;line-height:1.5;color:#33495c}
+.card ul{margin:0;padding:0;list-style:none;font-size:16px;line-height:1.4;font-weight:600;color:var(--navy)}
+.card li{position:relative;padding-left:22px}
+.card li+li{margin-top:8px}
+.card li::before{content:"";position:absolute;left:3px;top:.42em;width:9px;height:9px;border-radius:2px;background:var(--tone,var(--gold));transform:rotate(45deg)}
+.card-close{position:absolute;right:8px;top:8px;display:none;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--navy);cursor:pointer}
+@media (hover:none){.card-close{display:grid}}
+
+/* Фінал */
+.night{visibility:hidden;opacity:0;will-change:opacity}
+.night::before{content:"";position:absolute;inset:-130px 0 0;background:#111c36 url(assets/night.webp) 50% 0/100% 100%}
+.stars{position:absolute;left:0;top:0;width:100%;will-change:transform}
+.constel{will-change:transform;overflow:visible}
+.ln{fill:none;stroke:#fbf1e2;stroke-width:1.8;stroke-opacity:.75;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1}
+.constel text{fill:#f6ebdd;font:600 17px ui-rounded,"SF Pro Rounded","Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;text-anchor:middle}
+.moon{position:absolute;left:0;top:0;will-change:transform;transform-origin:50% 50%}
+.moon-img{position:absolute;inset:0;width:100%;height:100%}
+#moonWind,.moon.wind #moonImg{display:none}
+.moon.wind #moonWind{display:block}
+.finale{position:absolute;left:7%;top:47%;width:min(47%,680px);pointer-events:auto;color:var(--paper)}
+.finale h2{margin:0;font:700 clamp(30px,min(3.7vw,6.2vh),60px)/1.16 Georgia,"Noto Serif","Times New Roman",serif;text-wrap:balance}
+.contacts{display:flex;flex-wrap:wrap;gap:12px;margin:clamp(18px,3.6vh,34px) 0 clamp(8px,1.8vh,18px)}
+.contacts a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 15px;border-radius:8px;background:#f8eedf;color:var(--navy);
+  font-size:16px;font-weight:700;text-decoration:none;box-shadow:0 1px 0 #fff inset,0 3px 0 #d3bd9f,0 10px 22px rgba(4,8,20,.45);transition:transform .2s var(--ease),background .2s}
+.contacts a:hover{transform:translateY(-3px);background:#ffe2a3}
+.finale svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.to-earth{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px 0 2px;border:0;background:none;color:var(--paper);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.to-earth:hover{color:#ffd98a}
+.finale a:focus-visible,.to-earth:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+@media (max-aspect-ratio:1/1){
+  .finale{left:20px;right:20px;top:31.5%;width:auto}
+  .finale h2{font-size:clamp(27px,min(7.4vw,4.2vh),54px)}
+  .contacts{gap:10px;margin:16px 0 4px}
+  .constel text{font-size:clamp(12px,3.2vw,18px)}
+}
+
+.hint{position:absolute;left:50%;bottom:calc(22px + var(--under,0px) + env(safe-area-inset-bottom));width:48px;height:48px;margin-left:-24px;
+  display:grid;place-items:center;border-radius:50%;background:var(--paper);color:var(--navy);
+  box-shadow:0 2px 0 #d9c7b0,0 8px 18px rgba(20,34,46,.35)}
+.hint svg{animation:nudge 2.2s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+
+.lang{position:fixed;z-index:5;right:calc(24px + env(safe-area-inset-right));top:calc(24px + env(safe-area-inset-top));
+  display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--paper);
+  box-shadow:0 1px 0 #fff inset,0 3px 0 #dcc9b1,0 12px 26px rgba(20,34,46,.32);
+  opacity:0;visibility:hidden;transform:translateY(-14px);
+  transition:opacity .6s var(--ease),transform .6s var(--ease),visibility 0s .6s}
+.lang.on{opacity:1;visibility:visible;transform:none;transition-delay:.25s,.25s,0s}
+.lang button{min-width:48px;height:44px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--navy);
+  font:inherit;font-size:15px;font-weight:700;letter-spacing:.04em;cursor:pointer;transition:background .25s,color .25s}
+.lang button:hover{background:#ead9c4}
+.lang button[aria-pressed=true]{background:var(--navy);color:var(--paper)}
+.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+@media (max-width:600px){.lang{right:calc(16px + env(safe-area-inset-right));top:calc(16px + env(safe-area-inset-top))}}
+@media (prefers-reduced-motion:reduce){
+  .journey{height:calc(var(--h,100vh)*4.4)}
+  .hint svg{animation:none}
+  .hot,.veil,.card,.card.show{transition:none}
+  .lang{transform:none;transition:none}
+}

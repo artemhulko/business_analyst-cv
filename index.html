@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Олена Гулько | CV</title>
+<!-- Чернетка: прибрати цей рядок, коли сайт буде готовий для пошуку Google -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#70899e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 25q-3 3 0 6' fill='none' stroke='%2326384a' stroke-width='1.5'/%3E%3Cellipse cx='16' cy='13' rx='11' ry='12' fill='%23f7b021'/%3E%3Cpath d='M13 27l3-3 3 3z' fill='%23d98f0c'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/landscape.webp" media="(min-aspect-ratio: 1001/1000)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/landscape-m.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=23">
+</head>
+<body>
+<main>
+  <section class="journey" id="journey">
+    <div class="stage" id="stage"><div class="view" id="view">
+      <p class="sr-only" id="sceneText"></p>
+      <!-- Той самий текст, що й на банері: для пошуку та програм зчитування -->
+      <div class="sr-only"><h1 id="cvName"></h1><p id="cvRole"></p><p id="cvFacts"></p><div id="cvSkills"></div></div>
+
+      <div class="air" id="air" aria-hidden="true"></div>
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="layer" id="ground" aria-hidden="true">
+        <picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/landscape-m.webp"><img class="plate" id="groundPlate" src="assets/landscape.webp" alt="" draggable="false"></picture>
+        <picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/landscape-m-blur.webp"><img class="plate soft" id="groundSoft" src="assets/landscape-blur.webp" alt="" draggable="false"></picture>
+        <div class="girl" id="girl">
+          <span class="girl-shadow"></span>
+          <img id="girlHold" src="assets/girl-hold.webp" alt="" draggable="false">
+          <img id="girlRelease" src="assets/girl-release.webp" alt="" draggable="false">
+        </div>
+        <svg id="grass" class="grass"></svg>
+      </div>
+
+      <img class="drift" id="cloudA" src="assets/cloud.webp" alt="" aria-hidden="true" draggable="false">
+      <img class="drift" id="cloudB" src="assets/cloud.webp" alt="" aria-hidden="true" draggable="false">
+
+      <div class="layer sky" id="sky" aria-hidden="true">
+        <picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/skyview-m.webp"><img class="plate" id="skyPlate" src="assets/skyview.webp" alt="" draggable="false"></picture>
+      </div>
+
+      <!-- хмари довкола кульки та хмари, крізь які піднімаємося після вибуху; їх створює main.js -->
+      <div class="overlay" id="around" aria-hidden="true"></div>
+
+      <svg class="overlay" id="stringLayer" aria-hidden="true">
+        <path id="stringShade" fill="none"/>
+        <path id="string" fill="none"/>
+      </svg>
+      <div class="balloon" id="balloon" aria-hidden="true">
+        <span class="balloon-shadow"></span>
+        <img id="balloonImg" src="assets/balloon.webp" alt="" draggable="false">
+      </div>
+      <div class="overlay" id="bank" aria-hidden="true"></div>
+
+      <!-- верхнє небо з повітряними кулями; самі кулі створює main.js -->
+      <div class="overlay" id="top">
+        <img class="high" id="high" src="assets/high.webp" alt="" draggable="false">
+        <div class="veil" id="veil"></div>
+        <div class="card" id="card" aria-live="polite">
+          <div class="card-in">
+            <h2 id="cardTitle"></h2><p id="cardText"></p><ul id="cardList"></ul>
+            <button type="button" class="card-close" id="cardClose"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- фінал: ніч, сузір'я, дівчина на місяці, контакти -->
+      <div class="overlay night" id="night">
+        <canvas class="stars" id="starsFar" aria-hidden="true"></canvas>
+        <canvas class="stars" id="starsNear" aria-hidden="true"></canvas>
+        <svg class="overlay constel" id="constel" aria-hidden="true"></svg>
+        <div class="moon" id="moon" aria-hidden="true">
+          <canvas class="moon-img" id="moonWind"></canvas>
+          <img class="moon-img" id="moonImg" src="assets/moon-2.webp" alt="" draggable="false">
+        </div>
+        <footer class="finale" id="finale">
+          <h2 id="finalWords"></h2>
+          <!-- ЗАГЛУШКИ: замінити на справжні контакти Олени -->
+          <div class="contacts">
+            <a href="mailto:olena@example.com" data-stub><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span>olena@example.com</span></a>
+            <a href="#" data-stub><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 10.5V16M8 7.6v.1M12 16v-5.500M12 13c0-3 4-3 4 0v3"/></svg><span>LinkedIn</span></a>
+            <a href="#" data-stub><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg><span id="cvFile"></span></a>
+          </div>
+          <button type="button" class="to-earth" id="toEarth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg><span id="toEarthText"></span></button>
+        </footer>
+      </div>
+
+      <div class="flight" id="flight" aria-hidden="true">
+        <canvas id="cloth"></canvas>
+        <canvas id="tow"></canvas>
+        <div class="airship" id="airship">
+          <img src="assets/airship.webp" alt="" draggable="false">
+          <i class="prop" id="prop"></i>
+        </div>
+      </div>
+      <canvas class="overlay" id="confetti" aria-hidden="true"></canvas>
+
+      <div class="hint" id="hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div></div>
+  </section>
+
+  <div class="lang" id="lang" role="group" aria-label="Мова сайту">
+    <button type="button" data-lang="en" aria-label="English">EN</button>
+    <button type="button" data-lang="uk" aria-label="Українська">UA</button>
+  </div>
+</main>
+<script src="main.js?v=23"></script>
+</body>
+</html>
